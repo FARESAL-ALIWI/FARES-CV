@@ -200,27 +200,66 @@
       </section>
       <div class="footer">© <span id="year"></span> 2025 FARIS AL-ALIWI. All rights reserved.</div>
   </div>
-<script>
-    const btn = document.getElementById("themeBtn");
-    btn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+  <script>
+    const state = {
+      theme: localStorage.getItem('theme') || 'dark',
+      projects: Array.from(document.querySelectorAll('#projectsTable tbody tr')),
+    };
+    function applyTheme(name) {
+      document.documentElement.setAttribute('data-theme', name === 'light' ? 'light' : 'dark');
+      const btn = document.getElementById('themeBtn');
+      btn.textContent = name === 'light' ? 'dark' : 'light ';
+      btn.setAttribute('aria-pressed', name === 'light');
+      localStorage.setItem('theme', name);
+    }
+    applyTheme(state.theme);
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme(state.theme);
     });
 
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('active');
-          entry.target.querySelectorAll('.progress span').forEach(span=>{
-            span.style.width = span.style.getPropertyValue('--val');
-          });
-        }
-      });
-    }, {threshold:0.2});
-    reveals.forEach(r=>observer.observe(r));
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+    document.getElementById('nav').addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+        e.target.classList.add('active');
+        sidebar.classList.remove('open');
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      filterTable('#projectsTable', q);
+      filterTable('#expTable', q);
+    });
+
+    function filterTable(sel, query) {
+      const rows = document.querySelectorAll(`${sel} tbody tr`);
+      rows.forEach(row => {
+        const match = row.textContent.toLowerCase().includes(query);
+        row.style.display = match ? '' : 'none';
+      });
+    }
+
+
+    const statusFilter = document.getElementById('statusFilter');
+    const techFilter = document.getElementById('techFilter');
+    function applyProjectFilters() {
+      const status = statusFilter.value;
+      const tech = techFilter.value;
+      state.projects.forEach(tr => {
+        const statusText = tr.children[2].innerText.trim();
+        const techText = tr.children[3].innerText.trim();
+        const okStatus = !status || statusText.includes(status);
+        const okTech = !tech || techText.includes(tech);
+        tr.style.display = okStatus && okTech ? '' : 'none';
+      });
+    }
+    </script>
     </body>
     </html>
