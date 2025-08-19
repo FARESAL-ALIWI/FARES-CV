@@ -85,7 +85,7 @@
         </div>
         <div class="card col-8">
           <h3>Distribution Skills </h3>
-          <canvas id="skillsChart" height="120"></canvas>
+          <canvas id="skillsChart" height="120">    </canvas>
         </div>
         <div class="card col-4">
           <h3>The decorations</h3>
@@ -124,108 +124,60 @@
         </div>
       </section>
 
-      <!-- <section id="experience" class="grid" style="margin-top: 8px;">
-        <div class="card col-12">
-          <h3>الخبرات العملية</h3>
-          <div class="table-wrapper">
-            <table id="expTable">
-              <thead>
-                <tr>
-                  <th>الشركة</th>
-                  <th>الدور</th>
-                  <th>الفترة</th>
-                  <th>التقنيات</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tech Arab</td>
-                  <td>Front-End Engineer</td>
-                  <td>2023 - الآن</td>
-                  <td><span class="pill">React</span> <span class="pill">TypeScript</span> <span class="pill">Tailwind</span></td>
-                </tr>
-                <tr>
-                  <td>WebWorks</td>
-                  <td>UI Developer</td>
-                  <td>2021 - 2023</td>
-                  <td><span class="pill">Vue</span> <span class="pill">Sass</span> <span class="pill">REST</span></td>
-                </tr>
-                <tr>
-                  <td>Freelance</td>
-                  <td>Full-Stack</td>
-                  <td>2019 - 2021</td>
-                  <td><span class="pill">Node.js</span> <span class="pill">Express</span> <span class="pill">MongoDB</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section> -->
 
-      <!-- <section id="projects" class="grid" style="margin-top: 8px;">
+      <section id="projects" class="grid" style="margin-top: 8px;">
         <div class="card col-12">
           <div style="display:flex; align-items:center; justify-content: space-between; gap:10px; margin-bottom:8px;">
-            <h3 style="margin:0">المشاريع</h3>
+            <h3 style="margin:0">projects</h3>
             <div>
               <select id="statusFilter" class="pill" aria-label="تصفية حسب الحالة">
-                <option value="">كل الحالات</option>
-                <option value="منجز">منجز</option>
-                <option value="جارٍ">جارٍ</option>
+                <option value="">All cases</option>
+                <option value="Done">Done</option>
+                <option value="progress">progress </option>
               </select>
-              <select id="techFilter" class="pill" aria-label="تصفية حسب التقنية">
-                <option value="">كل التقنيات</option>
-                <option>React</option>
-                <option>Vue</option>
-                <option>Node</option>
-                <option>Next.js</option>
-              </select> -->
-            <!-- </div>
+             
+            </div>
           </div>
           <div class="table-wrapper">
             <table id="projectsTable">
               <thead>
                 <tr>
-                  <th>المشروع</th>
-                  <th>العميل</th>
-                  <th>الحالة</th>
-                  <th>التقنية</th>
-                  <th>النتيجة</th>
+                  <th>Project</th>
+                  <th>Status</th>
+                  <th>Technology</th>
+                  <th>Result</th>
                 </tr>
-              </thead>
+              </thead> 
               <tbody>
                 <tr>
-                  <td>Landing Pro</td>
-                  <td>Al-Nour</td>
-                  <td><span class="pill">منجز</span></td>
-                  <td>React</td>
+                  <td>School profile page</td>
+                  <td><span class="pill">Done</span></td>
+                  <td>html,css,js</td>
                   <td>+42% تحويل</td>
                 </tr>
                 <tr>
-                  <td>ShopLite</td>
-                  <td>Q-Market</td>
-                  <td><span class="pill">جارٍ</span></td>
-                  <td>Next.js</td>
+                  <td>phone store</td>
+                  <td><span class="pill">progress</span></td>
+                  <td>html,css,js</td>
                   <td>—</td>
                 </tr>
                 <tr>
-                  <td>Dashy</td>
-                  <td>Innova</td>
-                  <td><span class="pill">منجز</span></td>
-                  <td>Vue</td>
-                  <td>-18% زمن تحميل</td>
+                  <td>desh</td>
+                  <td><span class="pill">Done</span></td>
+                  <td>html,css,js</td>
+                  <td>-18%  </td>
                 </tr>
                 <tr>
-                  <td>API Core</td>
-                  <td>Globex</td>
-                  <td><span class="pill">منجز</span></td>
-                  <td>Node</td>
-                  <td>99.9% توفر</td>
+                  <td> Small project</td>
+                  <td><span class="pill">Done</span></td>
+                  <td>html,css,js</td>
+                  <td>99.9% </td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </section> -->
+      </section>
       <section id="contact" class="grid" style="margin-top: 8px;">
         <div class="card col-6">
           <h3>contact</h3>
@@ -233,7 +185,7 @@
             <div class="muted">Email</div>
             <div>engf025@gmail.com</div>
             <div class="muted">phone</div>
-            <div>+967777775555</div>
+            <div>+967782295668</div>
             <div class="muted">Location</div>
             <div> yemen</div>
           </div>
@@ -246,65 +198,29 @@
           </div>
         </div>
       </section>
-      <div class="footer">© <span id="year"></span> FARIS AL-ALIWI. All rights reserved.</div>
+      <div class="footer">© <span id="year"></span> 2025 FARIS AL-ALIWI. All rights reserved.</div>
   </div>
-  <script>
-    const state = {
-      theme: localStorage.getItem('theme') || 'dark',
-      projects: Array.from(document.querySelectorAll('#projectsTable tbody tr')),
-    };
-    function applyTheme(name) {
-      document.documentElement.setAttribute('data-theme', name === 'light' ? 'light' : 'dark');
-      const btn = document.getElementById('themeBtn');
-      btn.textContent = name === 'light' ? 'dark' : 'light ';
-      btn.setAttribute('aria-pressed', name === 'light');
-      localStorage.setItem('theme', name);
-    }
-    applyTheme(state.theme);
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
-      applyTheme(state.theme);
+<script>
+    const btn = document.getElementById("themeBtn");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
     });
 
-    const sidebar = document.getElementById('sidebar');
-    document.getElementById('menuBtn').addEventListener('click', () => {
-      sidebar.classList.toggle('open');
-    });
-
-    document.getElementById('nav').addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') {
-        document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
-        e.target.classList.add('active');
-        sidebar.classList.remove('open');
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      filterTable('#projectsTable', q);
-      filterTable('#expTable', q);
-    });
-
-    function filterTable(sel, query) {
-      const rows = document.querySelectorAll(`${sel} tbody tr`);
-      rows.forEach(row => {
-        const match = row.textContent.toLowerCase().includes(query);
-        row.style.display = match ? '' : 'none';
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+          entry.target.querySelectorAll('.progress span').forEach(span=>{
+            span.style.width = span.style.getPropertyValue('--val');
+          });
+        }
       });
-    }
+    }, {threshold:0.2});
+    reveals.forEach(r=>observer.observe(r));
 
-
-    const statusFilter = document.getElementById('statusFilter');
-    const techFilter = document.getElementById('techFilter');
-    function applyProjectFilters() {
-      const status = statusFilter.value;
-      const tech = techFilter.value;
-      state.projects.forEach(tr => {
-        const statusText = tr.children[2].innerText.trim();
-        const techText = tr.children[3].innerText.trim();
-        const okStatus = !status || statusText.includes(status);
-        const okTech = !tech || techText.includes(tech);
-        tr.style.display = okStatus && okTech ? '' : 'none';
-      });
-    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+    </body>
+    </html>
