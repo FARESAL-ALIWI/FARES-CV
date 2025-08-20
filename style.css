@@ -23,7 +23,7 @@ html,body{height:100%}
 body{
   margin:10px; 
   font-family:var(--font);
-   background:linear-gradient(180deg,#071028 0%, #081325 40%); 
+   /* background:linear-gradient(180deg,#071028 0%, #081325 40%);  */
    color:#e9f0ff;
     display:flex; 
    align-items:center;
@@ -44,8 +44,13 @@ body{
     z-index: -1;
 }
 
-.wrap{width:100%; max-width:var(--max-width)}
-.nav{display:flex;
+.wrap{
+  width:100%;
+   max-width:var(--max-width)
+  }
+  
+.nav{
+  display:flex;
      justify-content:flex-end;
       gap: 10px;
        align-items:center; 
@@ -53,7 +58,7 @@ body{
            position:relative;
            z-index:1;
                padding: 10px;
-               background:linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+               background:linear-gradient(180deg,#3ee7ff ,#7b61ff);
                backdrop-filter: blur(70px);
                border-radius: 50px;
            }
@@ -61,11 +66,12 @@ body{
 .nav a {
      color:rgb(255, 255, 255);
      text-decoration:right; 
-     font-size:20px;
-     font-weight:500;
+     font-size:30px;
+     font-weight: 1000;
      transition: color 0.3s ease-in-out;
      transform: translateY(-10px);
      padding: 10px 20px;
+     font-family: 'sans-serif, Franklin Gothic Medium', 'Arial Narrow', Arial, ;
      
 
 }
@@ -183,7 +189,7 @@ body{
            transition:transform 0.3s ease-in-out;
            transform:translateY(0);
            opacity:1;
-           border-color: #3ee7ff;
+           border-color: #03e2ff;
 
      }
      section li{
