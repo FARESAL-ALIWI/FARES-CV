@@ -1,4 +1,3 @@
-// CV Data Manager - Local Storage System
 class CVDataManager {
     constructor() {
         this.storageKey = 'cv_dashboard_data';
@@ -29,12 +28,9 @@ class CVDataManager {
                 { id: this.generateId(), name: "Time management", proficiency: null, category: "Personal Skills" }
             ],
             projects: [
-                // Example structure for projects, will be populated dynamically
-                // { id: this.generateId(), name: "Project Name", client: "Client Name", status: "Completed", technology: "React", result: "+42% conversion" }
+            
             ],
             experience: [
-                // Example structure for experience, will be populated dynamically
-                // { id: this.generateId(), company: "Company Name", role: "Role", period: "2023 - Present", technologies: "React, TypeScript" }
             ],
             notes: ""
         };
@@ -75,7 +71,6 @@ class CVDataManager {
         this.saveData(data);
     }
 
-    // Generic methods for sections that are arrays (skills, projects, experience)
     addItem(sectionKey, item) {
         const data = this.getData();
         item.id = this.generateId();
@@ -118,7 +113,6 @@ class CVDataManager {
     importData(jsonData) {
         try {
             const data = JSON.parse(jsonData);
-            // Basic validation: check if it's an object and has some expected keys
             if (typeof data === 'object' && data !== null && data.personal_info) {
                 this.saveData(data);
                 return true;
@@ -140,8 +134,6 @@ class CVDataManager {
         window.dispatchEvent(new CustomEvent('cvDataUpdated'));
     }
 }
-
-// Initialize global data manager
 window.cvDataManager = new CVDataManager();
 
 

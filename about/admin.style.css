@@ -14,7 +14,7 @@
     --text-primary: #1e293b;
     --text-secondary: #64748b;
     --text-light: #94a3b8;
-    --bg-primary: #ffffff;
+    --bg-primary: #ffffffb6;
     --bg-secondary: #f8fafc;
     --bg-accent: #f1f5f9;
     --border-color: #e2e8f0;
@@ -38,6 +38,15 @@ body {
     display: flex;
     flex-direction: column;
     background: linear-gradient(180edg,#5c1af7,#1e293b);
+}
+#bg-video{
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
 }
 .dashboard-header {
     background: var(--bg-primary);

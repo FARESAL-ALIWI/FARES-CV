@@ -1,9 +1,7 @@
-// Admin Dashboard Script
 const dataManager = window.cvDataManager;
 let currentEditItemId = null;
 let currentSection = null;
 
-// Utility functions for toasts
 function showToast(message, type) {
     const toast = document.getElementById(`${type}-toast`);
     const msgElement = document.getElementById(`${type}-message`);
@@ -22,7 +20,6 @@ function showErrorToast(message) {
     showToast(message, "error");
 }
 
-// Modal functions
 function showAddModal(section) {
     currentSection = section;
     currentEditItemId = null;
@@ -49,7 +46,7 @@ function closeModal() {
 
 function populateModalFields(section, itemId = null) {
     const modalFields = document.getElementById("modal-fields");
-    modalFields.innerHTML = ""; // Clear previous fields
+    modalFields.innerHTML = "";
 
     let fields = [];
     let itemData = {};
@@ -130,7 +127,6 @@ function populateModalFields(section, itemId = null) {
     });
 }
 
-// Handle form submissions
 document.getElementById("personal-info-form").addEventListener("submit", function(e) {
     e.preventDefault();
     const formData = new FormData(this);
@@ -143,7 +139,6 @@ document.getElementById("kpis-form").addEventListener("submit", function(e) {
     e.preventDefault();
     const formData = new FormData(this);
     const kpis = Object.fromEntries(formData.entries());
-    // Convert numbers
     kpis.projects = parseInt(kpis.projects);
     kpis.experience_years = parseInt(kpis.experience_years);
     kpis.satisfaction_rate = parseInt(kpis.satisfaction_rate);
@@ -163,8 +158,6 @@ document.getElementById("modal-form").addEventListener("submit", function(e) {
     e.preventDefault();
     const formData = new FormData(this);
     const newItem = Object.fromEntries(formData.entries());
-
-    // Convert proficiency to number for skills
     if (currentSection === "skills" && newItem.proficiency) {
         newItem.proficiency = parseInt(newItem.proficiency);
     }
@@ -177,10 +170,9 @@ document.getElementById("modal-form").addEventListener("submit", function(e) {
         showSuccessToast("Item added successfully!");
     }
     closeModal();
-    renderSectionList(currentSection); // Re-render the list to show changes
+    renderSectionList(currentSection);
 });
 
-// Render functions for lists
 function renderSectionList(section) {
     const container = document.getElementById(`${section}-list`);
     container.innerHTML = "";
@@ -244,32 +236,26 @@ function deleteItem(section, itemId) {
     }
 }
 
-// Initial load of data into forms and lists
 function loadDashboardData() {
     const data = dataManager.getData();
 
-    // Personal Info
     for (const key in data.personal_info) {
         const input = document.getElementById(key);
         if (input) input.value = data.personal_info[key];
     }
 
-    // KPIs
     for (const key in data.kpis) {
         const input = document.getElementById(`kpi_${key}`);
         if (input) input.value = data.kpis[key];
     }
 
-    // Notes
     document.getElementById("notes_content").value = data.notes;
 
-    // Render lists
     renderSectionList("skills");
     renderSectionList("projects");
     renderSectionList("experience");
 }
 
-// Navigation
 document.querySelectorAll(".sidebar-nav .nav-item").forEach(item => {
     item.addEventListener("click", function(e) {
         e.preventDefault();
@@ -284,7 +270,6 @@ document.querySelectorAll(".sidebar-nav .nav-item").forEach(item => {
     });
 });
 
-// Export/Import functionality
 function exportData() {
     dataManager.exportData();
     showSuccessToast("Data exported as cv_data.json!");
@@ -298,7 +283,7 @@ function importData(event) {
             const jsonData = e.target.result;
             if (dataManager.importData(jsonData)) {
                 showSuccessToast("Data imported successfully!");
-                loadDashboardData(); // Reload dashboard with new data
+                loadDashboardData(); 
             } else {
                 showErrorToast("Failed to import data. Invalid JSON format.");
             }
@@ -307,7 +292,6 @@ function importData(event) {
     }
 }
 
-// Reset Data
 function resetAllData() {
     if (confirm("Are you sure you want to reset all data to default? This action cannot be undone.")) {
         dataManager.resetData();
@@ -315,11 +299,8 @@ function resetAllData() {
         showSuccessToast("All data has been reset to default!");
     }
 }
-
-// Initialize dashboard on load
 document.addEventListener("DOMContentLoaded", loadDashboardData);
 
-// Listen for data updates from dataManager (e.g., if cv.html updates it)
 window.addEventListener("cvDataUpdated", loadDashboardData);
 
 

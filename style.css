@@ -23,7 +23,6 @@ html,body{height:100%}
 body{
   margin:10px; 
   font-family:var(--font);
-   /* background:linear-gradient(180deg,#071028 0%, #081325 40%);  */
    color:#e9f0ff;
     display:flex; 
    align-items:center;
@@ -58,7 +57,7 @@ body{
            position:relative;
            z-index:1;
                padding: 10px;
-               background:linear-gradient(180deg,#3ee7ff ,#7b61ff);
+               background:linear-gradient(180deg,#3ee8ff7f ,#7b61ffa4);
                backdrop-filter: blur(70px);
                border-radius: 50px;
            }
@@ -112,13 +111,6 @@ body{
          line-height:1.2
 
      }
-/* .role{font-weight:800; 
-    color:var(--muted); 
-    font-size:12px;
-     letter-spacing:1px;
-      display:inline-block;
-       background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-        padding:6px 10px; border-radius:10px} */
 .desc{color:white;
      margin-bottom:50px;
       max-width:90%; 
@@ -175,7 +167,6 @@ body{
 .portrait{width:260px; 
     height:200px; 
     border-radius: 10px ; 
-    /* background:linear-gradient(180deg, rgba(55, 120, 172, 0.301), rgba(115, 42, 154, 0.406));  */
     display:flex; 
     align-items:center; 
     justify-content:center;  
@@ -186,19 +177,24 @@ body{
      height:auto; 
      border-radius:70px;
      object-fit:cover;
-           transition:transform 0.3s ease-in-out;
+           transition:transform 0.3s ease-in-out ;
            transform:translateY(0);
            opacity:1;
            border-color: #03e2ff;
-
+           filter: drop-shadow(1px 1px 20px #3ee7ff );
+           animation: float 4s ease-in-out  infinite;
+     }
+     @keyframes float{
+      100% {transform: translateY(0);}
+      50% {transform: translateY(-15px);}
+      100% {transform: translateY(0);}
+      
      }
      section li{
       color: rgb(255, 255, 255);
       font-size: 25px;
 
      }
-     /* box-shadow:0 0 20px rgba(8, 153, 202, 0.71); */
-     /* border-color: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(104, 46, 171, 0)); */
 .contact{width:100%;
      margin-top:8px; 
      display:flex; 
