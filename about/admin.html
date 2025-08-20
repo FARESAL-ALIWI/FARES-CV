@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FARES-CV Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+                <span>FARES AL-ALIWI CV</span>
+            </div>
+            <div class="header-actions">
+                <a href="about.html" class="btn-view-cv" target="_blank">
+                    <i class="fas fa-eye"></i>
+                    View CV
+                </a>
+                <button class="btn-export" onclick="exportData()">
+                    <i class="fas fa-download"></i>
+                    Export Data
+                </button>
+                <button class="btn-import" onclick="document.getElementById(\'import-file\').click()">
+                    <i class="fas fa-upload"></i>
+                    Import Data
+                </button>
+                <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#personal-info" class="nav-item active" data-section="personal-info">
+                    <i class="fas fa-user"></i>
+                    <span>Personal Info</span>
+                </a>
+                <a href="#kpis" class="nav-item" data-section="kpis">
+                    <i class="fas fa-chart-line"></i>
+                    <span>KPIs</span>
+                </a>
+                <a href="#skills" class="nav-item" data-section="skills">
+                    <i class="fas fa-cogs"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="#projects" class="nav-item" data-section="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#experience" class="nav-item" data-section="experience">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Work Experience</span>
+                </a>
+                <a href="#notes" class="nav-item" data-section="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Notes</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-reset" onclick="resetAllData()">
+                    <i class="fas fa-refresh"></i>
+                    Reset All Data
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Personal Info Section -->
+            <section id="personal-info-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <p>Update your basic personal and contact information</p>
+                </div>
+                
+                <form class="form-grid" id="personal-info-form">
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="professional_title">Professional Title *</label>
+                        <input type="text" id="professional_title" name="professional_title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="linkedin_url">GitHUB URL</label>
+                        <input type="url" id="linkedin_url" name="linkedin_url">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="website_url">Website URL</label>
+                        <input type="url" id="website_url" name="website_url">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="about_me">About Me</label>
+                        <textarea id="about_me" name="about_me" rows="4" placeholder="Write a brief description about yourself..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- KPIs Section -->
+            <section id="kpis-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Key Performance Indicators (KPIs)</h2>
+                    <p>Update your professional metrics</p>
+                </div>
+                
+                <form class="form-grid" id="kpis-form">
+                    <div class="form-group">
+                        <label for="kpi_projects">Number of Projects</label>
+                        <input type="number" id="kpi_projects" name="projects" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kpi_experience_years">Years of Experience</label>
+                        <input type="number" id="kpi_experience_years" name="experience_years" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kpi_satisfaction_rate">Satisfaction Rate (%)</label>
+                        <input type="number" id="kpi_satisfaction_rate" name="satisfaction_rate" min="0" max="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kpi_availability">Employment Availability</label>
+                        <select id="kpi_availability" name="availability">
+                            <option value="Available">Available</option>
+                            <option value="Partial">Partial</option>
+                            <option value="Not Available">Not Available</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cogs"></i> Skills</h2>
+                    <p>Add and manage your professional skills</p>
+                    <button class="btn-add" onclick="showAddModal(\'skills\')">
+                        <i class="fas fa-plus"></i>
+                        Add Skill
+                    </button>
+                </div>
+                
+                <div id="skills-list" class="items-list">
+                    <!-- Skills items will be populated here -->
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                    <p>Showcase your projects and achievements</p>
+                    <button class="btn-add" onclick="showAddModal(\'projects\')">
+                        <i class="fas fa-plus"></i>
+                        Add Project
+                    </button>
+                </div>
+                
+                <div id="projects-list" class="items-list">
+                    <!-- Projects items will be populated here -->
+                </div>
+            </section>
+
+            <!-- Work Experience Section -->
+            <section id="experience-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                    <p>Add and manage your professional work experience</p>
+                    <button class="btn-add" onclick="showAddModal(\'experience\')">
+                        <i class="fas fa-plus"></i>
+                        Add Experience
+                    </button>
+                </div>
+                
+                <div id="experience-list" class="items-list">
+                    <!-- Work experience items will be populated here -->
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section id="notes-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-sticky-note"></i> Notes</h2>
+                    <p>Add any personal notes or additional information</p>
+                </div>
+                
+                <form id="notes-form">
+                    <div class="form-group full-width">
+                        <label for="notes_content">Notes Content</label>
+                        <textarea id="notes_content" name="notes_content" rows="8" placeholder="Write your notes here..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Notes
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Items -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Item</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="modal-form">
+                    <div id="modal-fields">
+                        <!-- Dynamic form fields will be inserted here -->
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="toast success">
+        <i class="fas fa-check-circle"></i>
+        <span id="success-message">Changes saved successfully!</span>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="error-message">An error occurred!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data-manager.js"></script>
+    <script src="admin.script.js"></script>
+</body>
+</html>
+
